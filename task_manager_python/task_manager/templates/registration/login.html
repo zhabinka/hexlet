@@ -1,0 +1,23 @@
+{% extends "../index.html" %}
+{% load bootstrap4 %}
+
+{% block content %}
+<h2>Log In</h2>
+
+<p>
+{{ user }}
+<br>--<br>
+{% if user.is_authenticated %}
+hi, {{ user.username}}<br>
+<a href="{% url 'logout' %}">Log out</a>
+
+{% else %}
+
+<form method="post">
+  {% csrf_token %}
+  {% bootstrap_form form %}
+  {% bootstrap_button "Log In" button_type="submit" button_class="btn-primary" %}
+</form>
+{% endif %}
+</p>
+{% endblock %}
